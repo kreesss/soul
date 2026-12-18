@@ -53,7 +53,6 @@ local function Clear()
 end
 
 local function Register(Character)
-    if not RunService:IsStudio() then return end
     if Cache[Character] then return end
     if Character == Player.Character then return end
 
