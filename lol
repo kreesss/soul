@@ -1,4 +1,4 @@
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/refs/heads/main/dist/main.lua"))()
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -250,4 +250,30 @@ Visuals:Slider({
     },
     Callback = function(Value)
         Config.FillTransparency = Value
-    end
+    end,
+})
+
+Visuals:Colorpicker({
+    Title = "Fill Color",
+    Default = Config.FillColor,
+    Callback = function(Value)
+        Config.FillColor = Value
+    end,
+})
+
+Visuals:Colorpicker({
+    Title = "Outline Color",
+    Default = Config.OutlineColor,
+    Callback = function(Value)
+        Config.OutlineColor = Value
+    end,
+})
+
+Visuals:Button({
+    Title = "Clear ESP",
+    Callback = function()
+        SetEnabled(false)
+    end,
+})
+
+Visuals:Select()
