@@ -30,6 +30,8 @@ local Window = WindUI:CreateWindow({
     Theme = "Dark",
 })
 
+Window:SetToggleKey(Enum.KeyCode.RightShift)
+
 local Visuals = Window:Tab({
     Title = "Visuals",
     Icon = "eye",
@@ -248,30 +250,4 @@ Visuals:Slider({
     },
     Callback = function(Value)
         Config.FillTransparency = Value
-    end,
-})
-
-Visuals:Colorpicker({
-    Title = "Fill Color",
-    Default = Config.FillColor,
-    Callback = function(Value)
-        Config.FillColor = Value
-    end,
-})
-
-Visuals:Colorpicker({
-    Title = "Outline Color",
-    Default = Config.OutlineColor,
-    Callback = function(Value)
-        Config.OutlineColor = Value
-    end,
-})
-
-Visuals:Button({
-    Title = "Clear ESP",
-    Callback = function()
-        SetEnabled(false)
-    end,
-})
-
-Visuals:Select()
+    end
